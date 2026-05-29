@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import { Home, Login, AdminLogin } from './Home';
-import StudentDashboard, { AddComplaint } from './StudentDashboard';
+import  { AddComplaint } from './StudentDashboard';
 import AdminDashboard from './AdminDashboard';
 
 // --- MAIN APP COMPONENT ---
@@ -10,7 +10,7 @@ export default function App() {
   const [user, setUser] = useState(initialUser);
   const [view, setView] = useState(initialUser ? 'dashboard' : 'home');
   const [users, setUsers] = useState(JSON.parse(localStorage.getItem('allUsers_v2')) || []);
-  const [complaints, setComplaints] = useState([]);
+  const [complaints, setComplaints] = useState(JSON.parse(localStorage.getItem('complaints_v2')) || []);
 
   useEffect(() => {
     localStorage.setItem('currentUser_v2', JSON.stringify(user));
